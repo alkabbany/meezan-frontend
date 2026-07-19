@@ -1,6 +1,6 @@
 "use client";
 
-import type { EliteDistance } from "@/lib/types";
+import type { EliteDistance, FactorResult } from "@/lib/types";
 
 // Arc gauge geometry: 270-degree sweep (classic speedometer convention),
 // leaving a 90-degree gap at the bottom. Center = elite reference (gold),
@@ -27,7 +27,12 @@ function describeArc(cx: number, cy: number, r: number, startDeg: number, endDeg
   return `M ${start.x} ${start.y} A ${r} ${r} 0 ${largeArc} 1 ${end.x} ${end.y}`;
 }
 
-export default function EliteProximityRing({ eliteDistance }: { eliteDistance: EliteDistance }) {
+interface Props {
+  eliteDistance: EliteDistance;
+  factors: Record<string, FactorResult>;
+}
+
+export default function EliteProximityRing({ eliteDistance, factors }: Props) {
   const pct = Math.max(0, Math.min(100, eliteDistance.atypicality_percentile));
   const valueAngle = START_ANGLE + (pct / 100) * SWEEP;
 
@@ -35,9 +40,7 @@ export default function EliteProximityRing({ eliteDistance }: { eliteDistance: E
   const cy = 150;
   const r = 110;
 
-  const needleTip = polarToCartesian(cx, cy, r - 18, valueAngle);
-  const needleBase1 = polarToCartesian(cx, cy, 10, valueAngle - 90);
-  const needleBase2 = polarToCartesian(cx, cy, 10, valueAngle + 90);
+  const markerPos = polarToCartesian(cx, cy, r, valueAngle);
 
   return (
     <div className="flex flex-col items-center">
@@ -64,27 +67,27 @@ export default function EliteProximityRing({ eliteDistance }: { eliteDistance: E
           strokeWidth={16}
           strokeLinecap="round"
         />
-        {/* Center hub */}
-        <circle cx={cx} cy={cy} r={10} fill="#F3EFE6" />
-        {/* Needle */}
-        <polygon
-          points={`${needleTip.x},${needleTip.y} ${needleBase1.x},${needleBase1.y} ${needleBase2.x},${needleBase2.y}`}
-          fill="#F3EFE6"
-        />
+        {/* Endpoint marker -- a simple dot at the current value's position on
+            the arc, replacing the earlier needle-from-center design. The
+            colored arc + number already communicate the value; a needle
+            pointing from the center added visual complexity without adding
+            information, since the arc's own length already encodes the
+            same thing the needle's angle did. */}
+        <circle cx={markerPos.x} cy={markerPos.y} r={9} fill="#F3EFE6" stroke="#121214" strokeWidth={3} />
         {/* Band labels */}
         <text x={polarToCartesian(cx, cy, r + 24, START_ANGLE).x} y={polarToCartesian(cx, cy, r + 24, START_ANGLE).y}
               fill="#D9A62E" fontSize="11" fontFamily="var(--font-plex-mono)" textAnchor="middle">ELITE</text>
         <text x={polarToCartesian(cx, cy, r + 26, END_ANGLE).x} y={polarToCartesian(cx, cy, r + 26, END_ANGLE).y}
               fill="#E4291B" fontSize="11" fontFamily="var(--font-plex-mono)" textAnchor="middle">ATYPICAL</text>
         {/* Value readout */}
-        <text x={cx} y={cy + 44} fill="#F3EFE6" fontSize="30" fontWeight="700"
+        <text x={cx} y={cy + 30} fill="#F3EFE6" fontSize="30" fontWeight="700"
               fontFamily="var(--font-oswald)" textAnchor="middle">
           {pct.toFixed(0)}
           <tspan fontSize="14" fill="#B7B3AA">th pct</tspan>
         </text>
       </svg>
 
-      <p className="text-bone2 text-sm font-body text-center max-w-xs -mt-2 mb-3">
+      <p className="text-bone2 text-sm font-body text-center max-w-xs -mt-8 mb-3">
         Atypicality relative to the elite reference group — how unusual this
         wrestler&apos;s overall profile is, not a quality score.
       </p>
@@ -97,7 +100,9 @@ export default function EliteProximityRing({ eliteDistance }: { eliteDistance: E
           <div className="space-y-1.5">
             {eliteDistance.top_contributing_factors.map((f) => (
               <div key={f.factor} className="flex items-center justify-between text-sm">
-                <span className="text-bone font-body">{f.factor.replace("Factor_", "Factor ")}</span>
+                <span className="text-bone font-body">
+                  {factors[f.factor]?.label ?? f.factor.replace("Factor_", "Factor ")}
+                </span>
                 <span className="text-gold font-mono">{f.pct_of_total.toFixed(0)}%</span>
               </div>
             ))}

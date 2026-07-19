@@ -84,7 +84,7 @@ export default function PlayerReportPage() {
                 <p className="text-xs uppercase tracking-wide2 text-bone2 font-display mb-4 self-start">
                   Elite Proximity
                 </p>
-                <EliteProximityRing eliteDistance={result.elite_distance} />
+                <EliteProximityRing eliteDistance={result.elite_distance} factors={result.factors} />
               </div>
 
               {/* Factor bars -- fitness and skill deliberately separated */}
@@ -101,6 +101,7 @@ export default function PlayerReportPage() {
                   <div className="divide-y divide-line">
                     {Object.entries(result.factors)
                       .filter(([, f]) => !f.is_skill)
+                      .sort(([, a], [, b]) => a.percentile - b.percentile)
                       .map(([key, f]) => (
                         <FactorBar key={key} result={f} />
                       ))}
