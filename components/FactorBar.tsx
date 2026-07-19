@@ -19,7 +19,7 @@ export default function FactorBar({ result }: { result: FactorResult }) {
       <div className="h-2 rounded-full bg-panel2 overflow-hidden">
         <div
           className="h-full rounded-full transition-all"
-          style={{ width: `${result.percentile}%`, backgroundColor: color }}
+          style={{ width: `${Math.max(result.percentile, 2)}%`, backgroundColor: color }}
         />
       </div>
     </div>

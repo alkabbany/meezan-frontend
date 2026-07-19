@@ -41,7 +41,7 @@ export default function EliteProximityRing({ eliteDistance }: { eliteDistance: E
 
   return (
     <div className="flex flex-col items-center">
-      <svg viewBox="0 0 300 220" className="w-full max-w-xs">
+      <svg viewBox="0 0 300 260" className="w-full max-w-xs">
         {/* Track */}
         <path
           d={describeArc(cx, cy, r, START_ANGLE, END_ANGLE)}
