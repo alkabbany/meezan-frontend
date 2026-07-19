@@ -87,7 +87,7 @@ export default function EliteProximityRing({ eliteDistance, factors }: Props) {
         </text>
       </svg>
 
-      <p className="text-bone2 text-sm font-body text-center max-w-xs -mt-8 mb-3">
+      <p className="text-bone2 text-sm font-body text-center max-w-xs mt-1 mb-3">
         Atypicality relative to the elite reference group — how unusual this
         wrestler&apos;s overall profile is, not a quality score.
       </p>
