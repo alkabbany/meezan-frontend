@@ -5,22 +5,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#121214",       // near-black base -- "the mat"
-        panel: "#1C1D22",     // card/panel background, one step up from ink
-        panel2: "#25262D",    // nested panel / hover state
-        line: "#33343C",      // hairline borders on dark
-        bone: "#F3EFE6",      // primary text -- off-white
-        bone2: "#B7B3AA",     // secondary/muted text
+        // --- CHANGED for light/print background ---
+        ink: "#F5F5F2",       // was #121214 (near-black) -- page background
+        panel: "#FFFFFF",     // was #1C1D22 -- card background
+        panel2: "#EDEDE9",    // was #25262D -- nested panel / progress-bar track
+        line: "#D8D8D3",      // was #33343C -- hairline borders
+        bone: "#1A1A1C",      // was #F3EFE6 -- primary text (was off-white, now near-black)
+        bone2: "#5A5A56",     // was #B7B3AA -- secondary/muted text
+
+        // --- UNCHANGED, exactly as before ---
         red: {
-          DEFAULT: "#E4291B", // wrestling red corner
+          DEFAULT: "#E4291B",
           dim: "#5C1712",
         },
         blue: {
-          DEFAULT: "#1657C4", // wrestling blue corner
+          DEFAULT: "#1657C4",
           dim: "#122C57",
         },
         gold: {
-          DEFAULT: "#D9A62E", // elite / medal accent
+          DEFAULT: "#D9A62E",
           dim: "#4A3A15",
         },
       },
