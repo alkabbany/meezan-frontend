@@ -71,6 +71,12 @@ export interface BulkUploadResult {
   rejected_details: { row_index: number; player_id: string; errors: string[] }[];
 }
 
+export interface AIReportResult {
+  report: string;
+  scope: string;
+  cached: boolean;
+}
+
 export const CATEGORY_LABELS: Record<string, string> = {
   flexibility: "Flexibility",
   strength_endurance: "Strength & Endurance",

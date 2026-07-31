@@ -6,14 +6,12 @@ import type {
   PlayerInfo,
   BulkUploadRow,
   BulkUploadResult,
+  AIReportResult,
 } from "./types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL;
 
 if (!API_BASE && typeof window !== "undefined") {
-  // Fails loudly in the browser console rather than silently making
-  // requests to "undefined/api/..." -- much easier to diagnose during
-  // initial Vercel setup if the env var was never configured.
   console.error(
     "NEXT_PUBLIC_API_URL is not set. Add it in Vercel's Environment " +
       "Variables (and .env.local for local dev) pointing at your Render backend URL."
@@ -46,8 +44,6 @@ async function request<T>(
   const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
 
   if (res.status === 401 && auth) {
-    // Token expired or invalid -- clear it so the app doesn't keep retrying
-    // with a dead token, and let the caller's UI redirect to /login.
     clearAuth();
   }
 
@@ -62,7 +58,6 @@ async function request<T>(
     throw new ApiError(res.status, detail);
   }
 
-  // Some endpoints (rare) may return no body
   const text = await res.text();
   return text ? JSON.parse(text) : (undefined as T);
 }
@@ -137,20 +132,32 @@ export async function saveBulkSessions(rows: BulkUploadRow[]) {
 // ---------------------------------------------------------------------------
 // AI Reports
 // ---------------------------------------------------------------------------
-export async function generateIndividualReport(playerId: string) {
-  return request<{ report: string; scope: string }>("/api/report", {
+// forceRegenerate: pass true only from a "Regenerate" action on an ALREADY
+// existing report -- the first "Generate Report" click on a wrestler that
+// has no report yet should pass false (or omit it), so the backend's cache
+// is checked first. Note this is a convenience for normal UX only; the
+// backend independently enforces (server-side, not just via this flag)
+// that a read-only "viewer" account can never force a fresh generation,
+// regardless of what this parameter is set to.
+export async function generateIndividualReport(playerId: string, forceRegenerate: boolean = false) {
+  return request<AIReportResult>("/api/report", {
     method: "POST",
-    body: JSON.stringify({ player_id: playerId, scope: "individual" }),
+    body: JSON.stringify({
+      player_id: playerId,
+      scope: "individual",
+      force_regenerate: forceRegenerate,
+    }),
   });
 }
 
-export async function generateTeamReport(playerIds: string[]) {
-  return request<{ report: string; scope: string }>("/api/report", {
+export async function generateTeamReport(playerIds: string[], forceRegenerate: boolean = false) {
+  return request<AIReportResult>("/api/report", {
     method: "POST",
     body: JSON.stringify({
       player_id: playerIds[0], // required by schema but unused server-side for team scope
       scope: "team",
       player_ids: playerIds,
+      force_regenerate: forceRegenerate,
     }),
   });
 }
