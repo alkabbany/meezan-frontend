@@ -1,6 +1,9 @@
+export type Lang = "en" | "ar";
+
 export interface RawTestConfig {
   slug: string;
   ar: string;
+  en: string;
   category: string;
 }
 
@@ -71,11 +74,22 @@ export interface BulkUploadResult {
   rejected_details: { row_index: number; player_id: string; errors: string[] }[];
 }
 
-export const CATEGORY_LABELS: Record<string, string> = {
-  flexibility: "Flexibility",
-  strength_endurance: "Strength & Endurance",
-  power_grip: "Power & Grip",
-  agility_coordination: "Agility & Coordination",
-  balance: "Balance",
-  technical_skill: "Technical Skill",
+export interface AIReportResult {
+  report: string;
+  scope: string;
+  language: Lang;
+  cached: boolean;
+}
+
+// Maps a raw test's `category` field to its i18n dictionary key -- the
+// actual translated label is looked up via useLanguage()'s t() function
+// using this key, so the display label always matches the active session
+// language rather than being hardcoded here.
+export const CATEGORY_KEYS: Record<string, string> = {
+  flexibility: "cat_flexibility",
+  strength_endurance: "cat_strength_endurance",
+  power_grip: "cat_power_grip",
+  agility_coordination: "cat_agility_coordination",
+  balance: "cat_balance",
+  technical_skill: "cat_technical_skill",
 };

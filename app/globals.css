@@ -2,16 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-html {
-  color-scheme: dark;
-}
+html { color-scheme: light; }
+body { background-color: #F5F5F2; color: #1A1A1C; }
 
-body {
-  background-color: #121214;
-  color: #f3efe6;
-}
-
-/* Respect reduced-motion preference throughout the app */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -20,25 +13,4 @@ body {
     scroll-behavior: auto !important;
   }
 }
-
-/* Visible keyboard focus everywhere -- never suppressed */
-:focus-visible {
-  outline: 2px solid #d9a62e;
-  outline-offset: 2px;
-}
-
-/* Utility: mat-texture hairline divider used between sections */
-.mat-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, #33343c 20%, #33343c 80%, transparent);
-}
-
-/* Utility: the diagonal corner-stripe used on scoreboard tiles */
-.corner-stripe::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 6px;
-  height: 100%;
-}
+:focus-visible { outline: 2px solid #D9A62E; outline-offset: 2px; }

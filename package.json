@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "next": "15.5.20",
+    "next": "15.5.22",
     "react": "19.2.7",
     "react-dom": "19.2.7",
     "papaparse": "5.4.1"
@@ -21,7 +21,11 @@
     "@types/papaparse": "5.3.15",
     "typescript": "5.7.3",
     "tailwindcss": "3.4.17",
-    "postcss": "8.5.11",
+    "postcss": "8.5.25",
     "autoprefixer": "10.4.20"
+  },
+  "overrides": {
+    "sharp": "^0.35.0",
+    "postcss": "8.5.25"
   }
 }
