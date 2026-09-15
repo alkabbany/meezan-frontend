@@ -6,7 +6,7 @@ import Header from "@/components/Header";
 import { useRequireAuth } from "@/lib/useRequireAuth";
 import { useLanguage } from "@/lib/i18n";
 import { listPlayers, ApiError } from "@/lib/api";
-import type { PlayerInfo } from "@/lib/types";
+import { formatSessionDate, type PlayerInfo } from "@/lib/types";
 
 export default function RosterPage() {
   const ready = useRequireAuth();
@@ -69,7 +69,7 @@ export default function RosterPage() {
                     {p.age ? ` · ${p.age}` : ""}
                   </p>
                 </div>
-                <span className="text-bone2 font-mono text-xs">{p.session_date}</span>
+                <span className="text-bone2 font-mono text-xs">{formatSessionDate(p.session_date)}</span>
               </Link>
             ))}
           </div>

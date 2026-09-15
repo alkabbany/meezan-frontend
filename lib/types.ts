@@ -93,3 +93,12 @@ export const CATEGORY_KEYS: Record<string, string> = {
   balance: "cat_balance",
   technical_skill: "cat_technical_skill",
 };
+
+// session_date is stored as a full ISO timestamp (needed for unambiguous
+// same-day re-upload ordering, see backend players_data.py), but should
+// always be DISPLAYED as just the date -- this handles both the new
+// full-timestamp format and any older plain-date-only values gracefully.
+export function formatSessionDate(sessionDate: string | null | undefined): string {
+  if (!sessionDate) return "";
+  return sessionDate.split("T")[0];
+}

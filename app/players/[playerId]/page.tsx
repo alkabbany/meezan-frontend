@@ -8,7 +8,7 @@ import FactorBar from "@/components/FactorBar";
 import { useRequireAuth } from "@/lib/useRequireAuth";
 import { useLanguage } from "@/lib/i18n";
 import { getPlayerScore, generateIndividualReport, ApiError } from "@/lib/api";
-import type { ScoreResult } from "@/lib/types";
+import { formatSessionDate, type ScoreResult } from "@/lib/types";
 
 export default function PlayerReportPage() {
   const ready = useRequireAuth();
@@ -60,7 +60,7 @@ export default function PlayerReportPage() {
                 {result.player?.player_id}
                 {result.player?.position ? ` · ${result.player.position}` : ""}
                 {result.player?.age ? ` · ${result.player.age}` : ""}
-                {result.player?.session_date ? ` · ${result.player.session_date}` : ""}
+                {result.player?.session_date ? ` · ${formatSessionDate(result.player.session_date)}` : ""}
               </p>
             </div>
 
